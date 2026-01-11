@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Background image + gradient overlay */
+  background:
+    linear-gradient(
+      rgba(15, 32, 39, 0.85),
+      rgba(44, 83, 100, 0.85)
+    ),
+    url("college-bg.jpg");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 80%; /* 👈 NOT full border */
+  background-attachment: fixed;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  background: #f4f6f9;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #002f6c, #004e92);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.address {
+  font-size: 12px;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+.time {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  background: rgba(255,255,255,0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* FORM */
+.card {
+  padding: 25px 20px;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* FLOATING LABEL (INPUT & SELECT ONLY) */
+.field label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  padding: 0 6px;
+  font-size: 13px;
+  color: #666;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field select:focus + label,
+.field select:valid + label {
+  top: -8px;
+  font-size: 11px;
+  color: #004e92;
+}
+
+/* STATIC LABEL TEXTAREA */
+.static-label {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #004e92;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #003366;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 12px;
+  background: #e9edf2;
+}
+
+.footer a {
+  color: #004e92;
+  text-decoration: none;
+  font-weight: 600;
+}
+/* ADDRESS FIELD (NO FLOATING LABEL) */
+.address-field {
+  margin-bottom: 22px;
+}
+
+.address-field label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.address-field textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.4;
+}

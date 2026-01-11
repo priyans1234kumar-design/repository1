@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gate Entry Status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 100px;
+}
+.success { color: green; }
+.error { color: red; }
+</style>
+</head>
+
+<body>
+
+<h2 id="msg"></h2>
+<p id="sub"></p>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const status = params.get("status");
+
+if (status === "duplicate") {
+  document.getElementById("msg").innerText = " Duplicate Entry Detected";
+  document.getElementById("msg").className = "error";
+  document.getElementById("sub").innerText =
+    "You have already registered entry in the last 5 minutes.";
+} else {
+  document.getElementById("msg").innerText = " Entry Recorded Successfully";
+  document.getElementById("msg").className = "success";
+  document.getElementById("sub").innerText = "You may proceed.";
+}
+</script>
+
+</body>
+</html>
